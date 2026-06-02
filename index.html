@@ -1,12 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Hello, world!</title>
+  <title>Hello, Map!</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="" />
+  <meta name="description" content="ArcGIS Web Map with Widgets" />
+  
+  <link rel="stylesheet" href="https://js.arcgis.com/4.25/esri/themes/light/main.css">
+  <script src="https://js.arcgis.com/4.25/"></script>
+
+  <style>
+    html, body, #viewDiv {
+      padding: 0;
+      margin: 0;
+      height: 100%;
+      width: 100%;
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello, world! I am using Git</h1>
+
+  <div id="viewDiv"></div>
+
+  <script>
+    require([
+      "esri/config",
+      "esri/Map",
+      "esri/views/MapView",
+      "esri/widgets/BasemapGallery",
+      "esri/widgets/Locate",
+      "esri/widgets/Search"
+    ], function(esriConfig, Map, MapView, BasemapGallery, Locate, Search) {
+
+    // Commenting out my API key because there's an issue with the permissions it gives me- will email you about it
+     // esriConfig.apiKey = "AAPTal2zvB3BbzgPE0mz5fzlgVg..Obr3ebQfPoWDWjjcJaDHIOTwmcEAPb61cgD8b1UAhDoSTmUBI6TfRl5h2qaJvXAGY0DmsExHAurLdCTOSXzGazhFvQ1Xd2ThWYRSzzyTsHfLbLo38w5UErm2nK1Qc-fA9Rze8x8oJ5a1C42yIGJMNBpC2-BkdrQbEo0wXP0a-R2koZ8otE5bBjR0k6J3E1lkUMRAorof9tPAPduMgcqyJS_CVDlE21F_jKjZK6v0oU_uASM5hxYcF2u3NSYiF-H1Dfuz0QM7AT1_WThHLKNd";
+
+      //Using an old basemap style becuase the API key won't allow me to use any of the new ones
+      const map = new Map({
+        basemap: "streets" 
+      });
+
+      //Initializing the map view over Kipnuk, AK (where I used to teach)
+      const view = new MapView({
+        map: map,
+        center: [-164.0450, 59.9378], 
+        zoom: 13,
+        container: "viewDiv"
+      });
+
+      const basemapGallery = new BasemapGallery({
+        view: view,
+        source: {
+          query: "title:\"ArcGIS Online Basemaps\" AND owner:esri" // Added this because of the API issue
+        }
+      });
+      
+      view.ui.add(basemapGallery, {
+        position: "top-right"
+      });
+
+
+      const locateBtn = new Locate({
+        view: view
+      });
+
+      // Adds locate button
+      view.ui.add(locateBtn, {
+        position: "top-left"
+      });
+
+
+      const searchWidget = new Search({
+        view: view
+      });
+
+      // Adds search bar
+      view.ui.add(searchWidget, {
+        position: "top-left",
+        index: 0 
+      });
+
+    });
+  </script>
 </body>
 </html>
